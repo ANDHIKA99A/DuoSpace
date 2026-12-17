@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>DuoSpace — Laptop 16:9</title>
+<style>
+@font-face{font-family:Jakarta;src:url(assets/jakarta_regular.ttf);font-weight:400}
+@font-face{font-family:Jakarta;src:url(assets/jakarta_medium.ttf);font-weight:500}
+@font-face{font-family:Jakarta;src:url(assets/jakarta_semibold.ttf);font-weight:600}
+@font-face{font-family:Jakarta;src:url(assets/jakarta_bold.ttf);font-weight:700}
+html,body{margin:0;height:100%;background:#05090b;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:#10222A;
+  font-family:Jakarta,sans-serif;color:#E6EFEC;transform-origin:0 0}
+.a{position:absolute;will-change:transform,opacity}
+.glow{width:1400px;height:1400px;border-radius:50%;filter:blur(40px)}
+#glowA{background:radial-gradient(circle,rgba(255,181,71,.20),rgba(255,181,71,0) 62%)}
+#glowB{background:radial-gradient(circle,rgba(111,211,232,.18),rgba(111,211,232,0) 62%)}
+#grain{inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.35))}
+
+.logo{width:260px;height:260px}
+.wordmark{left:0;width:1920px;text-align:center;font-weight:700;letter-spacing:-2px}
+.tag{left:0;width:1920px;text-align:center;font-weight:500;color:#97B1B3}
+
+.cap{left:160px;width:1010px;top:390px}
+.cap .row{display:flex;align-items:center;gap:24px}
+.pill{width:76px;height:76px;border-radius:22px;display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:44px;flex:none}
+.cap h2{margin:0;white-space:nowrap;font-size:68px;line-height:1.1;font-weight:700;letter-spacing:-1.5px}
+.cap p{margin:16px 0 0 100px;font-size:40px;font-weight:500;color:#97B1B3}
+
+#phone{left:1200px;top:62px;width:430px;height:932px;padding:12px;border-radius:60px;background:#04080a;
+  box-shadow:0 0 0 2px #2B4753,0 50px 120px rgba(0,0,0,.55),0 0 160px rgba(111,211,232,.10)}
+#screen{position:relative;width:430px;height:932px;border-radius:48px;overflow:hidden;background:#10222A}
+#screen img,#screen canvas{position:absolute;left:0;top:0;width:430px;height:932px}
+.tap{width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(255,255,255,.85)}
+.ring{width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:4px solid #fff;box-sizing:border-box}
+
+#lens{left:160px;top:650px;width:860px;height:146px;border-radius:28px;overflow:hidden;
+  box-shadow:0 0 0 3px #6FD3E8,0 30px 80px rgba(0,0,0,.6)}
+#lens canvas{width:860px;height:146px;display:block}
+
+.feat{left:140px;width:780px;display:flex;align-items:center;gap:28px;font-size:40px;font-weight:600;line-height:1.2}
+.feat span{font-size:30px !important}
+.dot{width:76px;height:76px;border-radius:22px;flex:none;display:flex;align-items:center;justify-content:center}
+.dot svg{width:42px;height:42px}
+#featTitle{left:140px;top:150px;font-size:66px;font-weight:700;letter-spacing:-1.5px}
+#featTitle span{color:#FFB547}
+#tablet{left:1000px;top:330px;width:796px;height:367px;padding:12px;border-radius:30px;background:#04080a;
+  box-shadow:0 0 0 2px #2B4753,0 40px 100px rgba(0,0,0,.55),0 0 140px rgba(111,211,232,.10)}
+#tablet img{width:796px;height:367px;border-radius:18px;display:block}
+#tabletCap{left:1000px;top:740px;width:820px;text-align:center;font-size:30px;font-weight:500;color:#97B1B3}
+
+#hint{left:0;bottom:40px;width:100%;text-align:center;font:500 22px Jakarta,sans-serif;color:#628089}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="glowA" class="a glow"></div>
+  <div id="glowB" class="a glow"></div>
+
+  <!-- Logo: same geometry as res/drawable/ic_launcher_foreground.xml -->
+  <svg id="logo" class="a logo" viewBox="30 28.25 48 48">
+    <g id="lgSrc"><path fill="#FFB547" d="M35.5,33h12a3.5,3.5 0 0 1 3.5,3.5v35a3.5,3.5 0 0 1 -3.5,3.5h-12a3.5,3.5 0 0 1 -3.5,-3.5v-35a3.5,3.5 0 0 1 3.5,-3.5z M34.5,29.5h6a2.5,2.5 0 0 1 2.5,2.5v5a2.5,2.5 0 0 1 -2.5,2.5h-6a2.5,2.5 0 0 1 -2.5,-2.5v-5a2.5,2.5 0 0 1 2.5,-2.5z"/></g>
+    <g id="lgDst"><path fill="#6FD3E8" d="M60.5,33h12a3.5,3.5 0 0 1 3.5,3.5v35a3.5,3.5 0 0 1 -3.5,3.5h-12a3.5,3.5 0 0 1 -3.5,-3.5v-35a3.5,3.5 0 0 1 3.5,-3.5z M67.5,29.5h6a2.5,2.5 0 0 1 2.5,2.5v5a2.5,2.5 0 0 1 -2.5,2.5h-6a2.5,2.5 0 0 1 -2.5,-2.5v-5a2.5,2.5 0 0 1 2.5,-2.5z"/></g>
+    <g id="lgDoc">
+      <path fill="#E6EFEC" stroke="#10222A" stroke-width="3" stroke-linejoin="round" paint-order="stroke" d="M48.5,45h8l4.5,4.5v12a1.5,1.5 0 0 1 -1.5,1.5h-11a1.5,1.5 0 0 1 -1.5,-1.5v-15a1.5,1.5 0 0 1 1.5,-1.5z"/>
+      <path fill="#9DB4B8" d="M56.5,45v3a1.5,1.5 0 0 0 1.5,1.5h3z"/>
+    </g>
+  </svg>
+  <div id="word" class="a wordmark" style="font-size:120px">DuoSpace</div>
+  <div id="tag" class="a tag" style="font-size:40px">File manager dua panel untuk Android</div>
+  <div id="tag2" class="a tag" style="font-size:40px"><span style="color:#FFB547">Salin.</span> <span style="color:#E6EFEC">Pindah.</span> <span style="color:#6FD3E8">Tempel.</span></div>
+  <div id="tag3" class="a tag" style="font-size:30px;color:#628089">Android 11+ · tanpa izin storage</div>
+
+  <!-- Step captions -->
+  <div id="capA" class="a cap"><div class="row"><div class="pill" style="background:#FFB547;color:#2B1700">1</div><h2>Pilih file di <span style="color:#FFB547">Sumber</span></h2></div><p>lalu tekan Salin</p></div>
+  <div id="capB" class="a cap"><div class="row"><div class="pill" style="background:#6FD3E8;color:#00313B">2</div><h2>Buka <span style="color:#6FD3E8">Tujuan</span>, tekan Tempel</h2></div><p>gak perlu bolak-balik folder</p></div>
+  <div id="capC" class="a cap"><div class="row"><div class="pill" style="background:linear-gradient(135deg,#FFB547,#6FD3E8);color:#10222A">3</div><h2>Langsung disalin</h2></div><p>tetap jalan walau aplikasi ditutup</p></div>
+
+  <div id="phone" class="a">
+    <div id="screen">
+      <img id="s1" src="assets/1_tabs_source.png" alt="">
+      <img id="s2" src="assets/2_tabs_dest_clipboard.png" alt="">
+      <canvas id="s3" width="1233" height="2673"></canvas>
+      <div id="tap" class="a tap"></div>
+      <div id="ring" class="a ring"></div>
+    </div>
+  </div>
+  <div id="lens" class="a"><canvas id="lensC" width="1233" height="210"></canvas></div>
+
+  <!-- Features -->
+  <div id="featTitle" class="a">Yang bikin <span>enak</span></div>
+  <div id="f1" class="a feat"><div class="dot" style="background:linear-gradient(90deg,#FFB547 50%,#6FD3E8 50%)"></div><div>Dua panel: Sumber &amp; Tujuan<br><span style="font-size:34px;font-weight:500;color:#97B1B3">berdampingan atau pakai tab</span></div></div>
+  <div id="f2" class="a feat"><div class="dot" style="background:#3a3325"><svg viewBox="0 0 24 24"><path fill="#B8935E" d="M20 6h-8l-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-2 6h-2v2h2v2h-2v2h-2v-2h2v-2h-2v-2h2v-2h-2V8h2v2h2v2z"/></svg></div><div>Buka isi .zip seperti folder<br><span style="font-size:34px;font-weight:500;color:#97B1B3">ambil isinya tanpa ekstrak dulu</span></div></div>
+  <div id="f3" class="a feat"><div class="dot" style="background:#0F4652"><svg viewBox="0 0 24 24"><path fill="#6FD3E8" d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 15-4-4 1.41-1.41L11 13.17l5.59-5.59L18 9l-7 7z"/></svg></div><div>Android/data &amp; obb<br><span style="font-size:34px;font-weight:500;color:#97B1B3">lewat Shizuku, tanpa root</span></div></div>
+  <div id="f4" class="a feat"><div class="dot" style="background:#4A3413"><svg viewBox="0 0 24 24"><path fill="#FFB547" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></div><div>File dicek setelah disalin<br><span style="font-size:34px;font-weight:500;color:#97B1B3">ukuran + checksum, aman buat file besar</span></div></div>
+
+  <div id="tablet" class="a"><img src="assets/5_wide.png" alt=""></div>
+  <div id="tabletCap" class="a">Di layar lebar, kedua panel tampil berdampingan</div>
+
+  <div id="grain" class="a"></div>
+</div>
+<div id="hint">klik untuk ulang · ?t=detik untuk lompat</div>
+
+<script>
+const DURATION = 16.5;
+const $ = id => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const eOut = p => 1 - Math.pow(1 - p, 3);
+const eInOut = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const eBack = p => { const c = 1.6; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+const lerp = (a, b, p) => a + (b - a) * p;
+// fade in over [a, a+d], fade out over [b-d2, b]
+const window_ = (t, a, b, d = .4, d2 = .35) => Math.min(eOut(prog(t, a, a + d)), 1 - eInOut(prog(t, b - d2, b)));
+
+function set(el, { x = 0, y = 0, s = 1, o = 1, r = 0 } = {}) {
+  el.style.transform = `translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`;
+  el.style.opacity = o;
+  el.style.visibility = o <= 0.001 ? 'hidden' : 'visible';
+}
+
+// Phone screen geometry: screenshots are 1233 px wide, shown 540 px wide.
+const SW = 430, K = SW / 1233;
+const TAPS = [
+  { t: 3.95, x: 1124, y: 1126 },   // config_ultra_fps.ini checkbox
+  { t: 4.45, x: 1124, y: 1306 },   // skin_aamon_legend.zip checkbox
+  { t: 5.15, x: 214, y: 2566 },    // Salin
+  { t: 7.35, x: 984, y: 2566 },    // Tempel
+];
+
+// ---- Screen 3: running copy, with the progress bar redrawn per frame ----
+const img3 = new Image(); img3.src = 'assets/3_tabs_running.png';
+const s3 = $('s3').getContext('2d');
+const BAR = { x0: 228, x1: 899, y: 2302 };
+const AMBER = [255, 181, 71], CYAN = [111, 211, 232];
+const mix = f => `rgb(${AMBER.map((c, i) => Math.round(lerp(c, CYAN[i], f))).join(',')})`;
+const mb = v => v.toFixed(1).replace('.', ',');
+let lastP = -1;
+function drawProgress(p) {
+  if (!img3.complete || Math.abs(p - lastP) < 1e-4) return;
+  lastP = p;
+  const c = s3;
+  c.drawImage(img3, 0, 0);
+  c.fillStyle = '#1B333D';
+  c.fillRect(222, 2283, 650, 40);           // old bar (keeps the arrow head)
+  c.fillRect(38, 2420, 480, 46);            // "1 / 2 file  19,6 MB / 46,5 MB"
+  c.fillRect(1095, 2420, 105, 46);          // "42%"
+  c.fillStyle = '#25414B';
+  c.fillRect(BAR.x0, BAR.y - 3, 872 - BAR.x0, 6);
+  const end = lerp(BAR.x0, BAR.x1, p);
+  const g = c.createLinearGradient(BAR.x0, 0, BAR.x1, 0);
+  g.addColorStop(0, mix(0)); g.addColorStop(1, mix(1));
+  c.fillStyle = g;
+  if (end > BAR.x0 + 2) { c.beginPath(); c.roundRect(BAR.x0, BAR.y - 6.5, end - BAR.x0, 13, 6.5); c.fill(); }
+  c.beginPath(); c.arc(end, BAR.y, 13, 0, Math.PI * 2); c.fillStyle = mix(p); c.fill();
+  c.textBaseline = 'alphabetic';
+  c.font = '700 36px Jakarta'; c.fillStyle = '#E6EFEC';
+  const files = p >= .999 ? '2 / 2 file' : '1 / 2 file';
+  c.fillText(files, 43, 2454);
+  const w = c.measureText(files).width;
+  c.font = '500 36px Jakarta'; c.fillStyle = '#97B1B3';
+  c.fillText(`${mb(46.5 * p)} MB / 46,5 MB`, 43 + w + 36, 2454);
+  c.font = '700 36px Jakarta'; c.fillStyle = '#6FD3E8'; c.textAlign = 'right';
+  c.fillText(`${Math.round(p * 100)}%`, 1187, 2454);
+  c.textAlign = 'left';
+  const l = $('lensC').getContext('2d');
+  l.drawImage($('s3'), 0, 2265, 1233, 210, 0, 0, 1233, 210);
+}
+
+function logoParts(t0, t) {
+  // Mirrors splash_logo_animated.xml: folders come in from the sides, then the document
+  // slides out of Source into the middle.
+  const a = prog(t, t0, t0 + .5), b = prog(t, t0 + .15, t0 + .65), d = prog(t, t0 + .6, t0 + 1.1);
+  $('lgSrc').setAttribute('transform', `translate(${lerp(-26, 0, eBack(a))},0)`);
+  $('lgSrc').style.opacity = eOut(a);
+  $('lgDst').setAttribute('transform', `translate(${lerp(26, 0, eBack(b))},0)`);
+  $('lgDst').style.opacity = eOut(b);
+  $('lgDoc').setAttribute('transform', `translate(${lerp(-12, 0, eOut(d))},0)`);
+  $('lgDoc').style.opacity = clamp(d * 3);
+}
+
+function render(t) {
+  // background drift
+  set($('glowA'), { x: -620 + 60 * Math.sin(t * .5), y: 240 + 50 * Math.cos(t * .4) });
+  set($('glowB'), { x: 1100 + 60 * Math.cos(t * .45), y: -700 + 60 * Math.sin(t * .35) });
+
+  // ---------- Intro / outro logo ----------
+  const outro = t >= 13.6;
+  const t0 = outro ? 13.75 : 0.1;
+  logoParts(t0, t);
+  if (!outro) {
+    const ex = eInOut(prog(t, 2.45, 2.95));
+    set($('logo'), { x: 830, y: 200 - 120 * ex, s: 1 - .35 * ex, o: 1 - ex });
+    set($('word'), { y: 500 + 40 * (1 - eOut(prog(t, 1.05, 1.55))) - 120 * ex, o: eOut(prog(t, 1.05, 1.55)) * (1 - ex) });
+    set($('tag'), { y: 650 + 30 * (1 - eOut(prog(t, 1.35, 1.85))) - 120 * ex, o: eOut(prog(t, 1.35, 1.85)) * (1 - ex) });
+    set($('tag2'), { o: 0 }); set($('tag3'), { o: 0 });
+  } else {
+    set($('logo'), { x: 830, y: 150, o: 1 });
+    set($('word'), { y: 440 + 40 * (1 - eOut(prog(t, t0 + .95, t0 + 1.45))), o: eOut(prog(t, t0 + .95, t0 + 1.45)) });
+    set($('tag'), { y: 590 + 30 * (1 - eOut(prog(t, t0 + 1.25, t0 + 1.75))), o: eOut(prog(t, t0 + 1.25, t0 + 1.75)) });
+    set($('tag2'), { y: 670 + 30 * (1 - eOut(prog(t, t0 + 1.5, t0 + 2))), o: eOut(prog(t, t0 + 1.5, t0 + 2)) });
+    set($('tag3'), { y: 790, o: eOut(prog(t, t0 + 1.8, t0 + 2.3)) * .9 });
+  }
+
+  // ---------- Phone ----------
+  const pin = eOut(prog(t, 2.85, 3.55)), pout = eInOut(prog(t, 10.95, 11.45));
+  set($('phone'), { y: 420 * (1 - pin) + 700 * pout, s: lerp(.92, 1, pin), o: Math.min(pin * 1.6, 1) * (1 - pout) });
+
+  // screen states: 1 -> 2 slides like a tab switch, 2 -> 3 crossfades
+  const sw = eInOut(prog(t, 5.75, 6.2));
+  set($('s1'), { x: -SW * sw, o: 1 - .4 * sw });
+  set($('s2'), { x: SW * (1 - sw), o: sw > 0 ? 1 : 0 });
+  const run = prog(t, 7.75, 7.95);
+  set($('s3'), { o: run });
+  const p = eInOut(prog(t, 8.05, 10.35));
+  drawProgress(p);
+
+  // taps
+  let tap = null;
+  for (const k of TAPS) if (t >= k.t - .12 && t < k.t + .55) tap = k;
+  if (tap) {
+    const lt = t - tap.t;
+    const press = lt < 0 ? eOut(prog(lt, -.12, 0)) : 1 - prog(lt, .1, .3);
+    const x = tap.x * K, y = tap.y * K;
+    set($('tap'), { x, y, s: lerp(.6, 1, clamp(press)), o: .55 * clamp(press) });
+    const rp = prog(lt, 0, .5);
+    set($('ring'), { x, y, s: lerp(.8, 2.2, eOut(rp)), o: lt < 0 ? 0 : .8 * (1 - rp) });
+  } else { set($('tap'), { o: 0 }); set($('ring'), { o: 0 }); }
+
+  // lens over the progress area
+  const lin = eBack(prog(t, 8.0, 8.45)), lout = eInOut(prog(t, 10.75, 11.1));
+  set($('lens'), { y: 50 * (1 - lin) + 60 * lout, s: lerp(.85, 1, clamp(lin)), o: clamp(lin) * (1 - lout) });
+
+  // captions
+  set($('capA'), { x: -30 * (1 - eOut(prog(t, 3.05, 3.5))), o: window_(t, 3.05, 5.95) });
+  set($('capB'), { x: -30 * (1 - eOut(prog(t, 5.95, 6.4))), o: window_(t, 5.95, 7.85) });
+  set($('capC'), { x: -30 * (1 - eOut(prog(t, 7.85, 8.3))), o: window_(t, 7.85, 11.15) });
+
+  // ---------- Features ----------
+  const fo = 1 - eInOut(prog(t, 13.25, 13.65));
+  set($('featTitle'), { y: 40 * (1 - eOut(prog(t, 11.3, 11.75))), o: eOut(prog(t, 11.3, 11.75)) * fo });
+  ['f1', 'f2', 'f3', 'f4'].forEach((id, i) => {
+    const a = prog(t, 11.55 + i * .22, 12.05 + i * .22);
+    set($(id), { x: 70 * (1 - eOut(a)), y: 330 + i * 165, o: eOut(a) * fo });
+  });
+  const tb = eOut(prog(t, 11.45, 12.1));
+  set($('tablet'), { x: 120 * (1 - tb), s: lerp(.94, 1, tb), o: tb * fo });
+  set($('tabletCap'), { y: 20 * (1 - eOut(prog(t, 12.0, 12.4))), o: eOut(prog(t, 12.0, 12.4)) * fo });
+}
+
+// ---- playback / capture ----
+const stage = $('stage');
+const params = new URLSearchParams(location.search);
+const capture = params.has('capture');
+function fit() {
+  if (capture) { $('hint').style.display = 'none'; return; }
+  const s = Math.min(innerWidth / 1920, (innerHeight - 60) / 1080);
+  stage.style.transform = `scale(${s})`;
+  stage.style.left = (innerWidth - 1920 * s) / 2 + 'px';
+  stage.style.top = '10px';
+}
+addEventListener('resize', fit); fit();
+
+window.render = render;
+window.DURATION = DURATION;
+window.ready = Promise.all([
+  document.fonts.load('700 36px Jakarta'), document.fonts.load('500 36px Jakarta'),
+  document.fonts.load('600 36px Jakarta'), document.fonts.load('400 36px Jakarta'),
+  ...[...document.images, img3].map(im => im.complete ? 1 : new Promise(r => { im.onload = im.onerror = r; })),
+]).then(() => { lastP = -1; render(0); return true; });
+
+if (!capture) {
+  let start = performance.now() - (parseFloat(params.get('t')) || 0) * 1000;
+  window.ready.then(() => {
+    (function loop(now) { render(((now - start) / 1000) % DURATION); requestAnimationFrame(loop); })(performance.now());
+  });
+  addEventListener('click', () => { start = performance.now(); });
+}
+</script>
+</body>
+</html>

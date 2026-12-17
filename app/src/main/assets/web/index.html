@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DuoSpace</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%2730 28.25 48 48%27%3E%3Cpath fill=%27%23FFB547%27 d=%27M35.5,33h12a3.5,3.5 0 0 1 3.5,3.5v35a3.5,3.5 0 0 1 -3.5,3.5h-12a3.5,3.5 0 0 1 -3.5,-3.5v-35a3.5,3.5 0 0 1 3.5,-3.5z M34.5,29.5h6a2.5,2.5 0 0 1 2.5,2.5v5a2.5,2.5 0 0 1 -2.5,2.5h-6a2.5,2.5 0 0 1 -2.5,-2.5v-5a2.5,2.5 0 0 1 2.5,-2.5z%27/%3E%3Cpath fill=%27%236FD3E8%27 d=%27M60.5,33h12a3.5,3.5 0 0 1 3.5,3.5v35a3.5,3.5 0 0 1 -3.5,3.5h-12a3.5,3.5 0 0 1 -3.5,-3.5v-35a3.5,3.5 0 0 1 3.5,-3.5z M67.5,29.5h6a2.5,2.5 0 0 1 2.5,2.5v5a2.5,2.5 0 0 1 -2.5,2.5h-6a2.5,2.5 0 0 1 -2.5,-2.5v-5a2.5,2.5 0 0 1 2.5,-2.5z%27/%3E%3Cpath fill=%27%23E6EFEC%27 d=%27M48.5,45h8l4.5,4.5v12a1.5,1.5 0 0 1 -1.5,1.5h-11a1.5,1.5 0 0 1 -1.5,-1.5v-15a1.5,1.5 0 0 1 1.5,-1.5z%27/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Jakarta;src:url(/font/regular.ttf);font-weight:400}
+@font-face{font-family:Jakarta;src:url(/font/medium.ttf);font-weight:500}
+@font-face{font-family:Jakarta;src:url(/font/semibold.ttf);font-weight:600}
+@font-face{font-family:Jakarta;src:url(/font/bold.ttf);font-weight:700}
+:root{
+  --bg:#10222A;--low:#162C35;--cont:#1B333D;--high:#223C47;--highest:#2B4753;
+  --on:#E6EFEC;--var:#97B1B3;--outline:#628089;--line:#25414B;
+  --amber:#FFB547;--onamber:#2B1700;--cyan:#6FD3E8;--oncyan:#00313B;--green:#8FD6A0;--err:#FF8A7A;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--on);font:400 15px/1.45 Jakarta,system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.hidden{display:none !important}
+.logo{width:30px;height:30px;flex:none}
+
+/* login */
+#login{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px}
+.login-card{width:100%;max-width:380px;background:var(--low);border:1px solid var(--line);border-radius:24px;padding:32px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:24px}
+.login-card p{color:var(--var);margin:14px 0 22px}
+#pin{width:100%;font-size:34px;font-weight:700;letter-spacing:.35em;text-align:center;padding:14px 10px;border-radius:14px;
+  border:2px solid var(--outline);background:var(--bg);font-variant-numeric:tabular-nums}
+#pin:focus{border-color:var(--cyan);outline:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;
+  border:1px solid var(--outline);background:transparent;font-weight:600;white-space:nowrap;text-decoration:none}
+.btn:hover{background:var(--high)}
+.btn:disabled{opacity:.45;cursor:not-allowed;background:transparent}
+.btn.primary{background:var(--cyan);color:var(--oncyan);border-color:var(--cyan)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.amber{background:var(--amber);color:var(--onamber);border-color:var(--amber)}
+.btn svg{width:18px;height:18px;flex:none}
+#loginBtn{width:100%;margin-top:14px;min-height:50px;font-size:16px}
+.msg{min-height:22px;margin-top:12px;color:var(--err);font-weight:500}
+
+/* app */
+#app{display:grid;grid-template-columns:270px 1fr;grid-template-rows:auto 1fr;height:100%}
+header{grid-column:1/3;display:flex;align-items:center;gap:14px;padding:12px 20px;border-bottom:1px solid var(--line)}
+header .brand{font-size:20px}
+#device{color:var(--var);font-weight:500}
+header .spacer{flex:1}
+aside{border-right:1px solid var(--line);padding:16px 12px;overflow:auto}
+aside h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--var);margin:4px 10px 10px;font-weight:600}
+.root{display:block;width:100%;text-align:left;border:0;background:transparent;border-radius:12px;padding:10px 12px;margin-bottom:2px}
+.root:hover{background:var(--low)}
+.root.active{background:var(--cont);box-shadow:inset 3px 0 0 var(--cyan)}
+.root b{display:block;font-weight:600}
+.root small{display:block;color:var(--var);font-size:12px;line-height:1.35}
+main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.bar{display:flex;align-items:center;gap:10px;padding:14px 20px;flex-wrap:wrap}
+.crumbs{display:flex;align-items:center;gap:4px;flex-wrap:wrap;flex:1;min-width:200px;font-size:16px}
+.crumbs button{border:0;background:transparent;padding:6px 8px;border-radius:8px;color:var(--var)}
+.crumbs button:hover{background:var(--low);color:var(--on)}
+.crumbs button:last-child{color:var(--cyan);font-weight:600}
+.crumbs .sep{color:var(--outline)}
+#filter{min-height:44px;width:220px;padding:0 14px;border-radius:12px;border:1px solid var(--outline);background:var(--bg)}
+#filter::placeholder{color:var(--var)}
+.list{flex:1;overflow:auto;margin:0 20px 20px;border:1px solid var(--line);border-radius:16px;background:var(--low);position:relative}
+table{width:100%;border-collapse:collapse}
+th{position:sticky;top:0;background:var(--cont);text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--var);font-weight:600;padding:10px 14px;z-index:1}
+td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:middle}
+tr:hover td{background:var(--cont)}
+td.name{width:100%}
+.namecell{display:flex;align-items:center;gap:12px;min-width:0}
+.namecell svg{width:22px;height:22px;flex:none}
+.namecell a,.namecell button{color:var(--on);text-decoration:none;border:0;background:transparent;padding:0;text-align:left;
+  overflow-wrap:anywhere}
+.namecell a:hover,.namecell button:hover{text-decoration:underline}
+td.num,td.date{white-space:nowrap;color:var(--var);font-variant-numeric:tabular-nums}
+td.act{white-space:nowrap;text-align:right}
+.mini{border:1px solid transparent;background:transparent;border-radius:10px;min-height:36px;padding:0 10px;color:var(--var);font-weight:600;font-size:13px;text-decoration:none;display:inline-flex;align-items:center}
+.mini:hover{border-color:var(--outline);color:var(--on)}
+.mini.danger{cursor:pointer}
+.mini.danger:hover{border-color:var(--err);color:var(--err)}
+.empty{padding:48px 20px;text-align:center;color:var(--var)}
+.drop{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:20px;
+  background:rgba(16,34,42,.88);border:3px dashed var(--cyan);border-radius:16px;font-size:20px;font-weight:600;color:var(--cyan);z-index:3}
+.list.dragging .drop{display:flex}
+
+/* uploads */
+#queue{position:fixed;right:20px;bottom:20px;width:380px;max-height:60vh;overflow:auto;background:var(--cont);border:1px solid var(--highest);
+  border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.45);padding:14px 16px;z-index:5}
+#queue h3{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.job{padding:8px 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:0}
+.job .row{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.job .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.job .s{color:var(--var);white-space:nowrap}
+.track{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,var(--amber),var(--cyan))}
+.job.done .s{color:var(--green)}
+.job .m{font-size:12px;color:var(--var);margin-top:5px;min-height:1em;font-variant-numeric:tabular-nums}
+.job.fail .s{color:var(--err)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--highest);padding:12px 18px;border-radius:12px;
+  max-width:90vw;z-index:6;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+
+@media (max-width:760px){
+  #app{grid-template-columns:1fr;grid-template-rows:auto auto 1fr}
+  header{grid-column:1}
+  aside{border-right:0;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px}
+  aside h2{display:none}
+  #roots{display:flex;gap:6px}
+  .root{width:auto;flex:none}
+  .root small{display:none}
+  td.date,th.date{display:none}
+  #queue{left:12px;right:12px;width:auto}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="30 28.25 48 48">
+    <path fill="#FFB547" d="M35.5,33h12a3.5,3.5 0 0 1 3.5,3.5v35a3.5,3.5 0 0 1 -3.5,3.5h-12a3.5,3.5 0 0 1 -3.5,-3.5v-35a3.5,3.5 0 0 1 3.5,-3.5z M34.5,29.5h6a2.5,2.5 0 0 1 2.5,2.5v5a2.5,2.5 0 0 1 -2.5,2.5h-6a2.5,2.5 0 0 1 -2.5,-2.5v-5a2.5,2.5 0 0 1 2.5,-2.5z"/>
+    <path fill="#6FD3E8" d="M60.5,33h12a3.5,3.5 0 0 1 3.5,3.5v35a3.5,3.5 0 0 1 -3.5,3.5h-12a3.5,3.5 0 0 1 -3.5,-3.5v-35a3.5,3.5 0 0 1 3.5,-3.5z M67.5,29.5h6a2.5,2.5 0 0 1 2.5,2.5v5a2.5,2.5 0 0 1 -2.5,2.5h-6a2.5,2.5 0 0 1 -2.5,-2.5v-5a2.5,2.5 0 0 1 2.5,-2.5z"/>
+    <path fill="#E6EFEC" stroke="#10222A" stroke-width="3" stroke-linejoin="round" paint-order="stroke" d="M48.5,45h8l4.5,4.5v12a1.5,1.5 0 0 1 -1.5,1.5h-11a1.5,1.5 0 0 1 -1.5,-1.5v-15a1.5,1.5 0 0 1 1.5,-1.5z"/>
+    <path fill="#9DB4B8" d="M56.5,45v3a1.5,1.5 0 0 0 1.5,1.5h3z"/>
+  </symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.6l2 2.2h8.4A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6 3h8l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v4h4"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 17l4-5 3 3.5 2-2.5 3 4z" fill="currentColor"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5.5" width="13" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 10l5-3v10l-5-3z" fill="currentColor"/></symbol>
+  <symbol id="i-audio" viewBox="0 0 24 24"><path d="M9 17.5V6l10-2v11.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6.5" cy="17.5" r="2.5" fill="currentColor"/><circle cx="16.5" cy="15.5" r="2.5" fill="currentColor"/></symbol>
+  <symbol id="i-zip" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.6l2 2.2h8.4A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><path d="M14 10h2v2h-2zm2 2h2v2h-2zm-2 2h2v2h-2z" fill="currentColor"/></symbol>
+  <symbol id="i-apk" viewBox="0 0 24 24"><path d="M5 16a7 7 0 0 1 14 0z" fill="currentColor"/><path d="M7.5 8.5 6 6m10.5 2.5L18 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4m0 0-5 5m5-5 5 5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<section id="login" class="hidden">
+  <form class="login-card" id="loginForm" autocomplete="off">
+    <div class="brand"><svg class="logo"><use href="#logo"/></svg>DuoSpace</div>
+    <p>Masukkan kode PIN 6 angka yang tampil di HP, di layar <b>Sambung ke laptop</b>.</p>
+    <label for="pin" class="hidden">Kode PIN</label>
+    <input id="pin" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="••••••" aria-label="Kode PIN" required>
+    <button class="btn primary" id="loginBtn" type="submit">Buka file HP</button>
+    <div class="msg" id="loginMsg" role="alert"></div>
+  </form>
+</section>
+
+<div id="app" class="hidden">
+  <header>
+    <div class="brand"><svg class="logo"><use href="#logo"/></svg>DuoSpace</div>
+    <span id="device"></span>
+    <span class="spacer"></span>
+    <button class="btn" id="logout" type="button">Keluar</button>
+  </header>
+  <aside>
+    <h2>Folder di HP</h2>
+    <div id="roots"></div>
+  </aside>
+  <main>
+    <div class="bar">
+      <nav class="crumbs" id="crumbs" aria-label="Lokasi folder"></nav>
+      <input id="filter" type="search" placeholder="Cari di folder ini" aria-label="Cari di folder ini">
+      <button class="btn" id="mkdir" type="button"><svg><use href="#i-plus"/></svg>Folder baru</button>
+      <button class="btn" id="zip" type="button"><svg><use href="#i-down"/></svg>Unduh folder</button>
+      <button class="btn primary" id="uploadBtn" type="button"><svg><use href="#i-up"/></svg>Kirim ke HP</button>
+      <input id="fileInput" type="file" multiple class="hidden">
+    </div>
+    <div class="list" id="list">
+      <table>
+        <thead><tr><th>Nama</th><th>Ukuran</th><th class="date">Diubah</th><th><span class="hidden">Aksi</span></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty hidden" id="empty"></div>
+      <div class="drop" id="drop"></div>
+    </div>
+  </main>
+</div>
+
+<div id="queue" class="hidden" aria-live="polite">
+  <h3><span id="queueTitle">Mengirim ke HP</span><button class="mini" id="queueClose" type="button">Tutup</button></h3>
+  <div id="jobs"></div>
+</div>
+<div id="toast" class="hidden" role="status"></div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...children) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === 'class') e.className = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v);
+  }
+  for (const c of children) e.append(c);
+  return e;
+};
+const icon = name => {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  const u = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+  u.setAttribute('href', '#' + name); s.append(u); s.setAttribute('aria-hidden', 'true');
+  return s;
+};
+
+const UNITS = ['B', 'KB', 'MB', 'GB', 'TB'];
+function size(n) {
+  if (n < 0) return '—';
+  if (n < 1024) return n + ' B';
+  let v = n, u = 0;
+  while (v >= 1024 && u < UNITS.length - 1) { v /= 1024; u++; }
+  return (v >= 100 ? Math.round(v).toString() : v.toFixed(1).replace('.', ',')) + ' ' + UNITS[u];
+}
+const speed = bps => size(Math.round(bps)) + '/s';
+function eta(sec) {
+  sec = Math.ceil(sec);
+  if (sec < 60) return sec + ' dtk';
+  if (sec < 3600) return Math.floor(sec / 60) + ' mnt ' + (sec % 60) + ' dtk';
+  return Math.floor(sec / 3600) + ' jam ' + Math.floor(sec % 3600 / 60) + ' mnt';
+}
+const DATE = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+const date = ms => ms > 0 ? DATE.format(new Date(ms)) : '';
+
+function kind(item) {
+  if (item.dir) return ['i-folder', 'var(--var)'];
+  const ext = item.name.toLowerCase().split('.').pop();
+  const m = item.mime || '';
+  if (m.startsWith('image/') || ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'heic'].includes(ext)) return ['i-image', '#D27FB6'];
+  if (m.startsWith('video/') || ['mp4', 'mkv', 'webm', 'mov', '3gp', 'avi'].includes(ext)) return ['i-video', '#E06A8C'];
+  if (m.startsWith('audio/') || ['mp3', 'm4a', 'aac', 'ogg', 'opus', 'wav', 'flac'].includes(ext)) return ['i-audio', '#9F86E6'];
+  if (['zip', 'rar', '7z', 'tar', 'gz'].includes(ext)) return ['i-zip', '#B8935E'];
+  if (ext === 'apk') return ['i-apk', '#55B86A'];
+  if (ext === 'pdf') return ['i-file', '#E05A4E'];
+  return ['i-file', '#85A0A5'];
+}
+const INLINE = ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'image/bmp', 'video/', 'audio/', 'text/plain'];
+const viewable = item => INLINE.some(p => (item.mime || '').startsWith(p));
+
+let toastTimer;
+function toast(text) {
+  const t = $('toast');
+  t.textContent = text; t.classList.remove('hidden');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.add('hidden'), 4500);
+}
+
+class AuthError extends Error {}
+async function api(path, opts = {}) {
+  const res = await fetch(path, { credentials: 'same-origin', ...opts, headers: { 'X-DuoSpace': '1', ...(opts.headers || {}) } });
+  let data = {};
+  try { data = await res.json(); } catch (e) {}
+  if (res.status === 401 && path !== '/api/login') { showLogin(); throw new AuthError(data.error || 'Masuk dulu'); }
+  if (!res.ok) { const err = new Error(data.error || ('Kesalahan ' + res.status)); err.data = data; err.status = res.status; throw err; }
+  return data;
+}
+
+// ---------------------------------------------------------------- login
+let lockTimer;
+function showLogin(message) {
+  $('app').classList.add('hidden'); $('queue').classList.add('hidden');
+  $('login').classList.remove('hidden');
+  $('loginMsg').textContent = message || '';
+  $('pin').value = ''; $('pin').focus();
+}
+$('pin').addEventListener('input', e => {
+  e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6);
+  if (e.target.value.length === 6) $('loginForm').requestSubmit();
+});
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const pin = $('pin').value;
+  if (pin.length !== 6) { $('loginMsg').textContent = 'PIN terdiri dari 6 angka.'; return; }
+  $('loginBtn').disabled = true;
+  try {
+    const data = await api('/api/login', { method: 'POST', body: pin });
+    enter(data);
+  } catch (err) {
+    $('loginMsg').textContent = err.message;
+    $('pin').value = '';
+    if (err.data && err.data.retryAfter) {
+      let left = err.data.retryAfter;
+      clearInterval(lockTimer);
+      lockTimer = setInterval(() => {
+        left--;
+        if (left <= 0) { clearInterval(lockTimer); $('loginBtn').disabled = false; $('loginMsg').textContent = 'Silakan coba lagi.'; $('pin').focus(); }
+        else $('loginMsg').textContent = 'Terlalu banyak PIN salah. Coba lagi dalam ' + left + ' detik.';
+      }, 1000);
+      return;
+    }
+  }
+  $('loginBtn').disabled = false;
+  $('pin').focus();
+});
+$('logout').addEventListener('click', async () => {
+  try { await api('/api/logout', { method: 'POST' }); } catch (e) {}
+  showLogin('Kamu sudah keluar.');
+});
+
+// ---------------------------------------------------------------- browsing
+let roots = [], rootIndex = -1, path = [], current = null, uploadsAllowed = false;
+
+async function enter(session) {
+  uploadsAllowed = !!session.upload;
+  $('device').textContent = session.device ? '· ' + session.device : '';
+  $('login').classList.add('hidden');
+  $('app').classList.remove('hidden');
+  roots = await api('/api/roots');
+  renderRoots();
+  if (roots.length) openRoot(0);
+  else showEmpty('Belum ada folder yang dibagikan. Pilih folder di DuoSpace (HP) dulu.');
+}
+
+function renderRoots() {
+  const box = $('roots'); box.replaceChildren();
+  roots.forEach((r, i) => box.append(el('button', { class: 'root' + (i === rootIndex ? ' active' : ''), type: 'button', onclick: () => openRoot(i) },
+    el('b', {}, r.name), el('small', {}, r.description))));
+}
+
+function openRoot(i) {
+  rootIndex = i;
+  path = [{ id: roots[i].id, name: roots[i].name }];
+  renderRoots();
+  load();
+}
+
+async function load() {
+  const target = path[path.length - 1];
+  $('filter').value = '';
+  try {
+    current = await api('/api/list?id=' + encodeURIComponent(target.id));
+  } catch (err) {
+    if (err instanceof AuthError) return;
+    current = null;
+    renderCrumbs();
+    showEmpty(err.message);
+    return;
+  }
+  renderCrumbs();
+  renderList();
+}
+
+function renderCrumbs() {
+  const nav = $('crumbs'); nav.replaceChildren();
+  path.forEach((p, i) => {
+    if (i) nav.append(el('span', { class: 'sep', 'aria-hidden': 'true' }, '›'));
+    nav.append(el('button', { type: 'button', onclick: () => { path = path.slice(0, i + 1); load(); } }, p.name));
+  });
+  const writable = current && current.writable;
+  for (const id of ['mkdir', 'uploadBtn']) {
+    $(id).disabled = !writable;
+    $(id).title = writable ? '' : (uploadsAllowed ? 'Folder ini hanya bisa dibaca' : 'Mengubah file dari laptop dimatikan di DuoSpace');
+  }
+  $('zip').disabled = !current;
+  $('drop').textContent = current ? 'Lepas file untuk dikirim ke "' + current.name + '"' : '';
+}
+
+function showEmpty(text) {
+  $('rows').replaceChildren();
+  $('empty').textContent = text; $('empty').classList.remove('hidden');
+}
+
+function renderList() {
+  const q = $('filter').value.trim().toLowerCase();
+  const items = current.items.filter(it => !q || it.name.toLowerCase().includes(q));
+  const tbody = $('rows'); tbody.replaceChildren();
+  if (!items.length) { showEmpty(q ? 'Tidak ada yang cocok dengan "' + q + '".' : 'Folder ini kosong.'); return; }
+  $('empty').classList.add('hidden');
+  for (const it of items) {
+    const [ic, color] = kind(it);
+    const svg = icon(ic); svg.style.color = color;
+    const dl = '/api/download?id=' + encodeURIComponent(it.id);
+    const name = it.dir
+      ? el('button', { type: 'button', onclick: () => { path.push({ id: it.id, name: it.name }); load(); } }, it.name)
+      : el('a', { href: dl, download: it.name }, it.name);
+    const actions = el('td', { class: 'act' });
+    if (it.dir) {
+      actions.append(el('a', { class: 'mini', href: '/api/zip?id=' + encodeURIComponent(it.id) }, 'Unduh ZIP'));
+    } else {
+      if (viewable(it)) actions.append(el('a', { class: 'mini', href: dl + '&inline=1', target: '_blank', rel: 'noopener' }, 'Lihat'));
+      actions.append(el('a', { class: 'mini', href: dl, download: it.name }, 'Unduh'));
+    }
+    if (it.deletable) actions.append(el('button', { class: 'mini danger', type: 'button', onclick: () => remove(it) }, 'Hapus'));
+    tbody.append(el('tr', {},
+      el('td', { class: 'name' }, el('div', { class: 'namecell' }, svg, name)),
+      el('td', { class: 'num' }, it.dir ? '' : size(it.size)),
+      el('td', { class: 'date' }, date(it.modified)),
+      actions));
+  }
+}
+$('filter').addEventListener('input', () => current && renderList());
+
+async function remove(it) {
+  const what = it.dir ? 'folder "' + it.name + '" beserta seluruh isinya' : '"' + it.name + '"';
+  if (!confirm('Hapus ' + what + ' dari HP?\n\nFile tidak masuk tempat sampah dan tidak bisa dikembalikan.')) return;
+  try {
+    await api('/api/delete?id=' + encodeURIComponent(it.id), { method: 'POST' });
+    toast('"' + it.name + '" dihapus dari HP.');
+    load();
+  } catch (err) { if (!(err instanceof AuthError)) toast(err.message); }
+}
+
+$('zip').addEventListener('click', () => {
+  if (current) location.href = '/api/zip?id=' + encodeURIComponent(current.id);
+});
+
+$('mkdir').addEventListener('click', async () => {
+  if (!current) return;
+  const name = (prompt('Nama folder baru di "' + current.name + '":') || '').trim();
+  if (!name) return;
+  try {
+    await api('/api/mkdir?dir=' + encodeURIComponent(current.id) + '&name=' + encodeURIComponent(name), { method: 'POST' });
+    toast('Folder "' + name + '" dibuat di HP.');
+    load();
+  } catch (err) { if (!(err instanceof AuthError)) toast(err.message); }
+});
+
+// ---------------------------------------------------------------- uploads (laptop -> phone)
+const queue = [];
+let uploading = false;
+
+$('uploadBtn').addEventListener('click', () => $('fileInput').click());
+$('fileInput').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
+$('queueClose').addEventListener('click', () => $('queue').classList.add('hidden'));
+
+const list = $('list');
+let dragDepth = 0;
+list.addEventListener('dragenter', e => {
+  if (!current || !current.writable || !e.dataTransfer.types.includes('Files')) return;
+  e.preventDefault(); dragDepth++; list.classList.add('dragging');
+});
+list.addEventListener('dragover', e => { if (list.classList.contains('dragging')) e.preventDefault(); });
+list.addEventListener('dragleave', () => { if (--dragDepth <= 0) { dragDepth = 0; list.classList.remove('dragging'); } });
+list.addEventListener('drop', e => {
+  if (!list.classList.contains('dragging')) return;
+  e.preventDefault(); dragDepth = 0; list.classList.remove('dragging');
+  const files = [...e.dataTransfer.files].filter((f, i) => {
+    const entry = e.dataTransfer.items[i] && e.dataTransfer.items[i].webkitGetAsEntry && e.dataTransfer.items[i].webkitGetAsEntry();
+    if (entry && entry.isDirectory) { toast('Folder belum bisa dikirim langsung. Buat folder baru lalu kirim isinya.'); return false; }
+    return true;
+  });
+  addFiles(files);
+});
+
+function addFiles(files) {
+  if (!current || !current.writable) return;
+  for (const f of files) {
+    const row = el('div', { class: 'job' },
+      el('div', { class: 'row' }, el('span', { class: 'n' }, f.name), el('span', { class: 's' }, 'Menunggu')),
+      el('div', { class: 'track' }, el('div', { class: 'fill' })),
+      el('div', { class: 'm' }, size(f.size)));
+    $('jobs').prepend(row);
+    queue.push({ file: f, dir: current.id, dirName: current.name, row });
+  }
+  $('queue').classList.remove('hidden');
+  pump();
+}
+
+function pump() {
+  if (uploading) return;
+  const job = queue.shift();
+  if (!job) {
+    $('queueTitle').textContent = 'Selesai dikirim ke HP';
+    if (current) load();
+    return;
+  }
+  uploading = true;
+  $('queueTitle').textContent = 'Mengirim ke HP… (' + (queue.length + 1) + ' tersisa)';
+  const status = job.row.querySelector('.s'), fill = job.row.querySelector('.fill'), meta = job.row.querySelector('.m');
+  // Speed: sampled at most twice a second and smoothed, so the number does not jump around.
+  const started = performance.now();
+  let lastT = started, lastB = 0, bps = 0;
+  const xhr = new XMLHttpRequest();
+  xhr.open('POST', '/api/upload?dir=' + encodeURIComponent(job.dir) + '&name=' + encodeURIComponent(job.file.name));
+  xhr.setRequestHeader('X-DuoSpace', '1');
+  xhr.upload.onprogress = e => {
+    if (!e.lengthComputable) return;
+    fill.style.width = (e.loaded / e.total * 100) + '%';
+    status.textContent = Math.floor(e.loaded / e.total * 100) + '%';
+    const now = performance.now();
+    if (now - lastT >= 500) {
+      const inst = (e.loaded - lastB) * 1000 / (now - lastT);
+      bps = bps ? bps * 0.6 + inst * 0.4 : inst;
+      lastT = now; lastB = e.loaded;
+    }
+    let text = size(e.loaded) + ' dari ' + size(e.total);
+    if (bps > 0) {
+      text += ' · ' + speed(bps);
+      if (e.loaded < e.total) text += ' · sisa ' + eta((e.total - e.loaded) / bps);
+      else text += ' · menyimpan di HP…';
+    }
+    meta.textContent = text;
+  };
+  xhr.onload = () => {
+    let data = {};
+    try { data = JSON.parse(xhr.responseText); } catch (e) {}
+    if (xhr.status === 201) {
+      fill.style.width = '100%';
+      job.row.classList.add('done');
+      status.textContent = data.name && data.name !== job.file.name ? 'Tersimpan sebagai ' + data.name : 'Terkirim';
+      const secs = (performance.now() - started) / 1000;
+      meta.textContent = size(job.file.size) + (secs >= 1 ? ' dalam ' + eta(secs) + ' · rata-rata ' + speed(job.file.size / secs) : '');
+    } else if (xhr.status === 401) {
+      showLogin('Sesi berakhir. Masukkan PIN lagi.');
+    } else {
+      job.row.classList.add('fail');
+      status.textContent = data.error || ('Gagal (' + xhr.status + ')');
+    }
+    uploading = false; pump();
+  };
+  xhr.onerror = () => {
+    job.row.classList.add('fail');
+    status.textContent = 'Koneksi ke HP terputus';
+    uploading = false; pump();
+  };
+  xhr.send(job.file);
+}
+
+window.addEventListener('beforeunload', e => { if (uploading || queue.length) { e.preventDefault(); e.returnValue = ''; } });
+
+// ---------------------------------------------------------------- start
+(async () => {
+  try {
+    const s = await api('/api/session');
+    enter(s);
+  } catch (e) {
+    if (!(e instanceof AuthError)) showLogin('HP tidak menjawab. Pastikan DuoSpace masih terbuka di layar Sambung ke laptop.');
+  }
+})();
+</script>
+</body>
+</html>

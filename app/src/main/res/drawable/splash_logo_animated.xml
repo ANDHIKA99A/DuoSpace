@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launch animation (Android 12+ splash). It plays once and tells what the app does:
+     both folders slide in, then a document travels out of Sumber onto the bridge.
+     The last frame is the launcher icon, so the hand-off to the app has no jump. -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="108dp"
+            android:height="108dp"
+            android:viewportWidth="108"
+            android:viewportHeight="108">
+            <group android:name="source" android:translateX="-9">
+                <path android:name="sourcePane" android:fillColor="#FFB547" android:fillAlpha="0"
+                    android:pathData="M35.5,33h12a3.5,3.5 0 0 1 3.5,3.5v35a3.5,3.5 0 0 1 -3.5,3.5h-12a3.5,3.5 0 0 1 -3.5,-3.5v-35a3.5,3.5 0 0 1 3.5,-3.5z M34.5,29.5h6a2.5,2.5 0 0 1 2.5,2.5v5a2.5,2.5 0 0 1 -2.5,2.5h-6a2.5,2.5 0 0 1 -2.5,-2.5v-5a2.5,2.5 0 0 1 2.5,-2.5z" />
+            </group>
+            <group android:name="dest" android:translateX="9">
+                <path android:name="destPane" android:fillColor="#6FD3E8" android:fillAlpha="0"
+                    android:pathData="M60.5,33h12a3.5,3.5 0 0 1 3.5,3.5v35a3.5,3.5 0 0 1 -3.5,3.5h-12a3.5,3.5 0 0 1 -3.5,-3.5v-35a3.5,3.5 0 0 1 3.5,-3.5z M67.5,29.5h6a2.5,2.5 0 0 1 2.5,2.5v5a2.5,2.5 0 0 1 -2.5,2.5h-6a2.5,2.5 0 0 1 -2.5,-2.5v-5a2.5,2.5 0 0 1 2.5,-2.5z" />
+            </group>
+            <group android:name="file" android:pivotX="54" android:pivotY="54"
+                android:translateX="-12.5" android:scaleX="0.7" android:scaleY="0.7">
+                <path android:name="fileBody" android:fillColor="#E6EFEC" android:fillAlpha="0"
+                    android:strokeColor="#10222A" android:strokeAlpha="0" android:strokeWidth="3"
+                    android:strokeLineJoin="round" android:pathData="M48.5,45h8l4.5,4.5v12a1.5,1.5 0 0 1 -1.5,1.5h-11a1.5,1.5 0 0 1 -1.5,-1.5v-15a1.5,1.5 0 0 1 1.5,-1.5z" />
+                <path android:name="fileFold" android:fillColor="#9DB4B8" android:fillAlpha="0"
+                    android:pathData="M56.5,45v3a1.5,1.5 0 0 0 1.5,1.5h3z" />
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <target android:name="source">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="translateX" android:valueFrom="-9" android:valueTo="0"
+                android:duration="420" android:interpolator="@android:interpolator/fast_out_slow_in" />
+        </aapt:attr>
+    </target>
+    <target android:name="sourcePane">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1"
+                android:duration="260" android:interpolator="@android:interpolator/linear" />
+        </aapt:attr>
+    </target>
+    <target android:name="dest">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="translateX" android:valueFrom="9" android:valueTo="0"
+                android:startOffset="90" android:duration="420"
+                android:interpolator="@android:interpolator/fast_out_slow_in" />
+        </aapt:attr>
+    </target>
+    <target android:name="destPane">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1"
+                android:startOffset="90" android:duration="260"
+                android:interpolator="@android:interpolator/linear" />
+        </aapt:attr>
+    </target>
+    <target android:name="file">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="translateX" android:valueFrom="-12.5" android:valueTo="0"
+                    android:startOffset="380" android:duration="460"
+                    android:interpolator="@android:interpolator/fast_out_slow_in" />
+                <objectAnimator android:propertyName="scaleX" android:valueFrom="0.7" android:valueTo="1"
+                    android:startOffset="380" android:duration="460"
+                    android:interpolator="@android:interpolator/fast_out_slow_in" />
+                <objectAnimator android:propertyName="scaleY" android:valueFrom="0.7" android:valueTo="1"
+                    android:startOffset="380" android:duration="460"
+                    android:interpolator="@android:interpolator/fast_out_slow_in" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="fileBody">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1"
+                    android:startOffset="260" android:duration="160" />
+                <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="1"
+                    android:startOffset="260" android:duration="160" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="fileFold">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1"
+                android:startOffset="260" android:duration="160" />
+        </aapt:attr>
+    </target>
+</animated-vector>
